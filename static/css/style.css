@@ -1,0 +1,277 @@
+/* ============================================
+   Loading overlay global - símbolo WiFi animado
+   ============================================ */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.12s ease-out;
+    will-change: opacity;
+}
+.loading-overlay.is-visible {
+    opacity: 1;
+}
+.loading-overlay-content {
+    text-align: center;
+    color: #fff;
+    padding: 2rem;
+}
+.loading-wifi-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1rem;
+    position: relative;
+}
+.loading-wifi-icon .wifi-svg {
+    width: 100%;
+    height: 100%;
+    color: #fff;
+}
+.loading-wifi-icon .wifi-arc {
+    fill: none;
+    stroke-linecap: round;
+    animation: wifi-pulse 1s ease-in-out infinite;
+}
+.loading-wifi-icon .wifi-arc-1 { animation-delay: 0s; }
+.loading-wifi-icon .wifi-arc-2 { animation-delay: 0.2s; }
+.loading-wifi-icon .wifi-arc-3 { animation-delay: 0.4s; }
+.loading-wifi-icon .wifi-dot {
+    animation: wifi-pulse 1s ease-in-out 0.45s infinite;
+}
+@keyframes wifi-pulse {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 1; }
+}
+.loading-overlay-text {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+/* Estilos gerais do ReachCLI - Fontes reduzidas */
+
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 0.875rem; /* Reduzido de 1rem para 0.875rem (14px) */
+}
+
+/* Títulos reduzidos */
+h1 {
+    font-size: 1.75rem; /* Reduzido de 2.5rem */
+}
+
+h2 {
+    font-size: 1.5rem; /* Reduzido de 2rem */
+}
+
+h3 {
+    font-size: 1.25rem; /* Reduzido de 1.75rem */
+}
+
+h4 {
+    font-size: 1.1rem; /* Reduzido de 1.5rem */
+}
+
+h5 {
+    font-size: 1rem; /* Reduzido de 1.25rem */
+}
+
+h6 {
+    font-size: 0.9rem; /* Reduzido de 1rem */
+}
+
+/* Navbar - cor padrão (theme sobrescreve via inline) */
+.navbar {
+    background-color: #eb8300;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.1rem; /* Reduzido de 1.3rem */
+    display: flex;
+    align-items: center;
+}
+
+.navbar-brand img {
+    margin-right: 8px;
+}
+
+.nav-link {
+    padding: 0.5rem 1rem;
+    transition: background-color 0.12s, opacity 0.1s;
+    font-size: 0.875rem;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    gap: 0.35rem;
+}
+.nav-link.nav-click-pending {
+    opacity: 0.7;
+    pointer-events: none;
+}
+body.nav-transitioning main {
+    opacity: 0.97;
+    transition: opacity 0.08s ease-out;
+}
+
+.nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+}
+
+.nav-link.active {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.card-header {
+    background-color: #fff;
+    border-bottom: 1px solid #e9ecef;
+    font-weight: 600;
+    font-size: 0.95rem; /* Reduzido */
+}
+
+.card-title {
+    font-size: 1rem; /* Reduzido */
+}
+
+/* Tabelas */
+.table {
+    font-size: 0.85rem; /* Reduzido de 0.95rem */
+}
+
+.table thead th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem; /* Reduzido de 0.85rem */
+    letter-spacing: 0.5px;
+}
+
+.table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+.table td {
+    font-size: 0.85rem; /* Reduzido */
+}
+
+/* Badges */
+.badge {
+    padding: 0.3em 0.6em; /* Reduzido */
+    font-weight: 500;
+    font-size: 0.75rem; /* Reduzido */
+}
+
+/* Buttons */
+.btn {
+    border-radius: 5px;
+    padding: 0.4rem 0.8rem;
+    font-weight: 500;
+    font-size: 0.875rem;
+}
+
+.btn-primary {
+    background-color: #eb8300;
+    border-color: #eb8300;
+}
+
+.btn-primary:hover {
+    background-color: #d67600;
+    border-color: #d67600;
+}
+
+.bg-primary {
+    background-color: #eb8300 !important;
+}
+
+.btn-sm {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+}
+
+.btn-lg {
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+}
+
+/* Form controls */
+.form-control {
+    font-size: 0.875rem; /* Reduzido */
+}
+
+.form-label {
+    font-size: 0.875rem; /* Reduzido */
+    margin-bottom: 0.25rem;
+}
+
+/* Alerts */
+.alert {
+    font-size: 0.875rem; /* Reduzido */
+}
+
+.alert-heading {
+    font-size: 1rem; /* Reduzido */
+}
+
+/* Loading */
+.spinner-border {
+    width: 1.5rem; /* Reduzido de 2rem */
+    height: 1.5rem; /* Reduzido de 2rem */
+}
+
+/* Text utilities */
+.text-muted {
+    font-size: 0.8rem; /* Reduzido */
+}
+
+small {
+    font-size: 0.75rem; /* Reduzido */
+}
+
+/* Modais e transições mais rápidos */
+.modal.fade .modal-dialog {
+    transition: transform 0.15s ease-out;
+}
+.modal.fade {
+    transition: opacity 0.15s ease-out;
+}
+.modal-backdrop.fade {
+    transition: opacity 0.12s ease-out;
+}
+
+/* Aparência igual ao HTML original - layout e elementos padrão */
+.card-header {
+    padding: 0.75rem 1rem;
+}
+.table { margin-bottom: 0; }
+.table thead th { padding: 0.65rem 0.75rem; color: #495057; }
+.table td { padding: 0.65rem 0.75rem; vertical-align: middle; }
+
+/* Navbar botão Sair */
+.navbar .btn-outline-light {
+    border-color: rgba(255,255,255,0.6);
+    color: #fff;
+}
+.navbar .btn-outline-light:hover {
+    background-color: rgba(255,255,255,0.25);
+    border-color: #fff;
+    color: #fff;
+}

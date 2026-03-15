@@ -1,9 +1,11 @@
 """
 Serviço de teste de conectividade HTTP/HTTPS
+Prioriza confiabilidade: retries e timeout adequados.
 """
 
 import requests
-import ssl
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 from typing import Dict, Optional
 from urllib3.exceptions import InsecureRequestWarning
 
@@ -12,7 +14,24 @@ requests.packages.urllib3.disable_warnings(InsecureRequestWarning)
 
 
 class HTTPTester:
-    """Classe responsável por testar conectividade HTTP/HTTPS em IPs"""
+    """Classe responsável por testar conectividade HTTP/HTTPS em IPs."""
+    
+    _session = None
+    
+    @classmethod
+    def _get_session(cls):
+        """Session reutilizável com retries para maior confiabilidade."""
+        if cls._session is None:
+            cls._session = requests.Session()
+            retries = Retry(total=2, backoff_factor=0.5, status_forcelist=[500, 502, 503, 504])
+            adapter = HTTPAdapter(
+                pool_connections=20,
+                pool_maxsize=20,
+                max_retries=retries,
+            )
+            cls._session.mount('http://', adapter)
+            cls._session.mount('https://', adapter)
+        return cls._session
     
     def __init__(self, porta: int = 8080, timeout: int = 5, verificar_ssl: bool = False):
         """
@@ -20,12 +39,13 @@ class HTTPTester:
         
         Args:
             porta: Porta de destino para os testes
-            timeout: Timeout em segundos para as requisições
+            timeout: Timeout em segundos (padrão 5 para maior confiabilidade)
             verificar_ssl: Se deve verificar certificados SSL
         """
         self.porta = porta
         self.timeout = timeout
         self.verificar_ssl = verificar_ssl
+        self.session = self._get_session()
     
     def testar_ip(self, ip: str) -> Dict[str, str]:
         """
@@ -66,7 +86,8 @@ class HTTPTester:
         url = f"{protocolo}://{ip}:{self.porta}"
         
         try:
-            resposta = requests.get(
+            # Usar session para connection pooling (mais rápido)
+            resposta = self.session.get(
                 url,
                 timeout=self.timeout,
                 verify=self.verificar_ssl,
@@ -99,23 +120,5 @@ class HTTPTester:
             return "Muitos redirecionamentos"
             
         except Exception as e:
-            # Captura outros erros genéricos
             tipo_erro = type(e).__name__
             return f"Erro: {tipo_erro}"
-    
-    def testar_multiplos_ips(self, ips: list) -> list:
-        """
-        Testa múltiplos IPs (método auxiliar para uso sequencial).
-        Para execução paralela, use testar_ip() com ThreadPoolExecutor.
-        
-        Args:
-            ips: Lista de endereços IPv4
-            
-        Returns:
-            Lista de dicionários com resultados
-        """
-        resultados = []
-        for ip in ips:
-            resultado = self.testar_ip(ip)
-            resultados.append(resultado)
-        return resultados

@@ -1,0 +1,71 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+ENV/
+env/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# PyInstaller
+*.spec
+build/
+dist/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+erros/
+_temp_html/
+versions/
+_electron_dev_frontend.bat
+python_cmd.txt
+*.log
+*.backup
+*.backup*
+*_fixed.*
+releases/
+
+# Atalhos
+ReachCLI.lnk
+*.lnk
+
+# Django
+*.sqlite3
+db.sqlite3
+db.sqlite3-journal
+staticfiles/
+media/

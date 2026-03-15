@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReachCLI - Iniciando</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      overflow: hidden;
+    }
+    .logo-wrap {
+      margin-bottom: 2rem;
+      animation: fadeIn 0.6s ease-out;
+    }
+    .logo-wrap svg {
+      width: 80px;
+      height: 80px;
+      opacity: 0.95;
+    }
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.25rem;
+      animation: fadeIn 0.6s ease-out 0.1s both;
+    }
+    .sub {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 2.5rem;
+      animation: fadeIn 0.6s ease-out 0.2s both;
+    }
+    .progress-wrap {
+      width: 280px;
+      animation: fadeIn 0.6s ease-out 0.3s both;
+    }
+    .progress-bar {
+      height: 4px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #eb8300, #f5a623);
+      border-radius: 2px;
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.5);
+      transition: color 0.3s;
+    }
+    .step.active { color: #eb8300; }
+    .step.done { color: rgba(255,255,255,0.9); }
+    .step-icon {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      flex-shrink: 0;
+    }
+    .step.done .step-icon {
+      background: rgba(76, 175, 80, 0.3);
+      color: #4caf50;
+    }
+    .step.active .step-icon {
+      background: rgba(235, 131, 0, 0.3);
+      color: #eb8300;
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+  </style>
+</head>
+<body>
+  <div class="logo-wrap">
+    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="28" stroke="url(#g)" stroke-width="2" fill="none"/>
+      <path d="M32 18 L32 32 L42 38" stroke="#eb8300" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="32" cy="32" r="3" fill="#eb8300"/>
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#eb8300"/>
+          <stop offset="1" stop-color="#f5a623"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+  <h1>ReachCLI</h1>
+  <p class="sub">Sistema de Monitoramento de Rede</p>
+  <div class="progress-wrap">
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress"></div>
+    </div>
+    <div class="steps">
+      <div class="step" id="step-backend">
+        <span class="step-icon">1</span>
+        <span>Iniciando backend (Django)...</span>
+      </div>
+      <div class="step" id="step-frontend">
+        <span class="step-icon">2</span>
+        <span>Iniciando frontend...</span>
+      </div>
+      <div class="step" id="step-ready">
+        <span class="step-icon">3</span>
+        <span>Carregando aplicação...</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    const progress = document.getElementById('progress');
+    const steps = {
+      backend: document.getElementById('step-backend'),
+      frontend: document.getElementById('step-frontend'),
+      ready: document.getElementById('step-ready')
+    };
+    if (window.splashAPI) {
+      window.splashAPI.onStep((step) => {
+        if (step === 'backend') {
+          steps.backend.classList.add('active');
+          steps.backend.classList.remove('done');
+          progress.style.width = '20%';
+        } else if (step === 'backend-done') {
+          steps.backend.classList.remove('active');
+          steps.backend.classList.add('done');
+          steps.backend.querySelector('span:last-child').textContent = 'Backend pronto';
+          steps.frontend.classList.add('active');
+          steps.frontend.classList.remove('done');
+          progress.style.width = '50%';
+        } else if (step === 'frontend-done') {
+          steps.frontend.classList.remove('active');
+          steps.frontend.classList.add('done');
+          steps.frontend.querySelector('span:last-child').textContent = 'Frontend pronto';
+          steps.ready.classList.add('active');
+          steps.ready.classList.remove('done');
+          progress.style.width = '85%';
+        } else if (step === 'ready') {
+          steps.ready.classList.remove('active');
+          steps.ready.classList.add('done');
+          steps.ready.querySelector('span:last-child').textContent = 'Pronto!';
+          progress.style.width = '100%';
+        }
+      });
+      window.splashAPI.onError((msg) => {
+        steps.ready.querySelector('span:last-child').textContent = 'Erro: ' + msg;
+        steps.ready.classList.add('active');
+        steps.ready.style.color = '#ef4444';
+      });
+    }
+  </script>
+</body>
+</html>
